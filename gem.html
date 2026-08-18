@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>nameframe · gem</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.4; }
+    h1 { font-size: 1.4rem; margin-bottom: 0.25rem; }
+    .meta { color: #555; font-size: 0.9rem; margin-bottom: 1.5rem; }
+    .clause { border: 2px solid #000; padding: 1rem; margin-bottom: 1rem; }
+    .clause header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    label { display: block; margin: 0.3rem 0; }
+    .row { display: flex; flex-wrap: wrap; gap: 1rem; margin: 0.5rem 0; }
+    button, input[type="file"], select, input[type="text"], input[type="number"], textarea { font: inherit; padding: 0.4rem 0.8rem; }
+    button, input[type="file"] { cursor: pointer; }
+    textarea { width: 100%; min-height: 4rem; box-sizing: border-box; }
+    .actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .price { font-weight: 600; }
+    body.dragover { outline: 3px dashed #000; outline-offset: -6px; }
+    .nf-ghost { border: none; margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+
+  <h1>Genuinely Equitable Memorandum</h1>
+  <p class="meta">
+    Any number of clauses · any rates · hybrid models welcome.<br>
+    Keep it fair unless you go completely unhinged.<br>
+    Drop = replace · <strong>Shift + Drop</strong> = append
+  </p>
+
+  <div id="OrderLineItems" name="gem">
+    <!-- Parties (always present) -->
+    <div class="clause" name="parties">
+      <header><strong>Parties</strong></header>
+      <label>Client <input type="text" name="client" placeholder="Client legal name"></label>
+      <label>Developer / Team <input type="text" name="developer" placeholder="Developer or company"></label>
+      <label>Effective Date <input type="text" name="effectiveDate" placeholder="YYYY-MM-DD"></label>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="addClause">+ Add Clause / Schedule</button>
+    <button type="button" id="orderBtn">Save GEM (download JSON)</button>
+    <label>
+      Load GEM From Saved
+      <input type="file" id="loadFile" accept=".json,application/json">
+    </label>
+  </div>
+
+  <p class="price" id="totalDisplay">Ready to grill fairness.</p>
+
+  <template id="clauseTemplate">
+    <div class="clause" name="clause">
+      <header>
+        <strong>Clause / Schedule</strong>
+        <button type="button" class="remove">remove</button>
+      </header>
+
+      <label>
+        Type
+        <select name="type">
+          <option value="model">Engagement Model</option>
+          <option value="rates">Rates / Points</option>
+          <option value="process">Process Commitments</option>
+          <option value="payment">Payment & Acceptance</option>
+          <option value="termination">Termination</option>
+          <option value="ip">IP & Materials</option>
+          <option value="liability">Liability & General</option>
+          <option value="schedule">Custom Schedule</option>
+          <option value="other">Other / Notes</option>
+        </select>
+      </label>
+
+      <label>Title / Label <input type="text" name="title" placeholder="e.g. Hybrid Hourly + Points"></label>
+
+      <fieldset class="nf-ghost">
+        <legend>Options</legend>
+        <div class="row">
+          <label><input type="checkbox" name="option" value="hourly"> Hourly (T&M)</label>
+          <label><input type="checkbox" name="option" value="points"> Point-Based</label>
+          <label><input type="checkbox" name="option" value="hybrid"> Hybrid</label>
+          <label><input type="checkbox" name="option" value="velocityFloor"> Velocity Floor</label>
+          <label><input type="checkbox" name="option" value="easyExit"> Easy Exit</label>
+          <label><input type="checkbox" name="option" value="sharedRisk"> Shared Risk</label>
+        </div>
+      </fieldset>
+
+      <label>
+        Details / Text
+        <textarea name="details" placeholder="Paste or write the clause text, rates, DoD, vision, etc."></textarea>
+      </label>
+
+      <div class="row">
+        <label>Rate / Point Price <input type="number" name="rate" step="0.01" placeholder="0.00"></label>
+        <label>Iteration Length (days) <input type="number" name="iterationDays" value="14"></label>
+      </div>
+    </div>
+  </template>
+
+<script>
+/**
+ * nameframe · gem
+ * Adapted from Krewn/GrilledCheese style
+ * Fairness edition for Genuinely Equitable Memoranda
+ */
+
+const isEmpty = v =>
+  v == null || (Array.isArray(v) && v.length === 0) ||
+  (typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
+
+const SKIP_TAGS = new Set(['LABEL','TH','BR','P','SCRIPT','STYLE','LEGEND','HEADER']);
+
+function yieldData(element) {
+  if (!element || element.nodeType !== 1) return undefined;
+  const tag = element.tagName;
+  const classes = element.classList;
+  const force = classes.contains('nf-force');
+  const skipped = SKIP_TAGS.has(tag) && !force;
+  const isGhost = classes.contains('nf-ghost') || skipped;
+
+  if (skipped && !element.children?.length) return undefined;
+
+  const name = isGhost ? null : (element.getAttribute?.('name') ?? null);
+
+  if (!isGhost) {
+    if (tag === 'INPUT') {
+      if (element.type === 'checkbox' || element.type === 'radio') {
+        if (!element.checked) return undefined;
+        const raw = element.getAttribute('value');
+        const value = (raw != null && raw !== 'on') ? raw : true;
+        return name ? { [name]: value } : value;
+      }
+      return name ? { [name]: element.value } : element.value;
+    }
+    if (tag === 'TEXTAREA' || tag === 'SELECT') {
+      return name ? { [name]: element.value } : element.value;
+    }
+  }
+
+  const kids = Array.from(element.children || [])
+    .map(yieldData)
+    .filter(v => !isEmpty(v));
+
+  if (!kids.length) return undefined;
+
+  let merged = {};
+  for (const kid of kids) {
+    if (!kid || typeof kid !== 'object' || Array.isArray(kid)) continue;
+    for (const [k, v] of Object.entries(kid)) {
+      if (k in merged) {
+        if (!Array.isArray(merged[k])) merged[k] = [merged[k]];
+        merged[k].push(v);
+      } else {
+        merged[k] = v;
+      }
+    }
+  }
+
+  if (isGhost) return Object.keys(merged).length ? merged : undefined;
+  if (name) return { [name]: Object.keys(merged).length ? merged : undefined };
+  return Object.keys(merged).length ? merged : undefined;
+}
+
+function* reYield(data, key) {
+  if (data == null) return;
+  if (Array.isArray(data)) {
+    for (const item of data) yield* reYield(item, key);
+    return;
+  }
+  if (typeof data === 'object') {
+    if (key in data) {
+      const val = data[key];
+      if (Array.isArray(val)) yield* val;
+      else yield val;
+    }
+    for (const v of Object.values(data)) yield* reYield(v, key);
+  }
+}
+const Yield = (data, key) => [...reYield(data, key)];
+
+const tray = document.getElementById('OrderLineItems');
+const template = document.getElementById('clauseTemplate');
+const totalEl = document.getElementById('totalDisplay');
+
+function addClause(data = null) {
+  const node = template.content.firstElementChild.cloneNode(true);
+  tray.appendChild(node);
+  node.querySelector('.remove').onclick = () => { node.remove(); updateStatus(); };
+
+  if (data) {
+    if (data.type) node.querySelector('[name=type]').value = data.type;
+    if (data.title) node.querySelector('[name=title]').value = data.title;
+    if (data.details) node.querySelector('[name=details]').value = data.details;
+    if (data.rate) node.querySelector('[name=rate]').value = data.rate;
+    if (data.iterationDays) node.querySelector('[name=iterationDays]').value = data.iterationDays;
+    const opts = [].concat(data.option || []);
+    node.querySelectorAll('[name=option]').forEach(cb => {
+      cb.checked = opts.includes(cb.value);
+    });
+  }
+  updateStatus();
+}
+
+function getGEM() {
+  return yieldData(tray) || { gem: {} };
+}
+
+function updateStatus() {
+  const clauses = Yield(getGEM(), 'clause');
+  const parties = Yield(getGEM(), 'parties')[0] || {};
+  const hasParties = parties.client || parties.developer;
+  totalEl.textContent = hasParties
+    ? `${clauses.length} clause${clauses.length === 1 ? '' : 's'} · ready to download`
+    : 'Add parties + clauses · keep it equitable';
+}
+
+function downloadGEM() {
+  const blob = new Blob([JSON.stringify(getGEM(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'genuinely-equitable-memorandum.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function applyGEM(file, append) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      const clauses = Yield(data, 'clause');
+      const partiesData = Yield(data, 'parties')[0];
+
+      if (!append) {
+        // Keep the parties block, clear the rest
+        const partiesBlock = tray.querySelector('[name=parties]');
+        tray.innerHTML = '';
+        if (partiesBlock) tray.appendChild(partiesBlock);
+      }
+
+      if (partiesData) {
+        const p = tray.querySelector('[name=parties]');
+        if (p) {
+          if (partiesData.client) p.querySelector('[name=client]').value = partiesData.client;
+          if (partiesData.developer) p.querySelector('[name=developer]').value = partiesData.developer;
+          if (partiesData.effectiveDate) p.querySelector('[name=effectiveDate]').value = partiesData.effectiveDate;
+        }
+      }
+
+      if (clauses.length === 0 && !append) addClause();
+      else clauses.forEach(c => addClause(c));
+      updateStatus();
+    } catch (err) {
+      alert('Invalid GEM file');
+    }
+  };
+  reader.readAsText(file);
+}
+
+// Load = replace
+document.getElementById('loadFile').onchange = e => {
+  applyGEM(e.target.files[0], false);
+  e.target.value = '';
+};
+
+// Drag-and-drop
+let shiftHeld = false;
+document.addEventListener('keydown', e => { if (e.key === 'Shift') shiftHeld = true; });
+document.addEventListener('keyup',   e => { if (e.key === 'Shift') shiftHeld = false; });
+window.addEventListener('blur', () => { shiftHeld = false; });
+
+document.body.addEventListener('dragover', e => {
+  e.preventDefault();
+  document.body.classList.add('dragover');
+});
+document.body.addEventListener('dragleave', () => {
+  document.body.classList.remove('dragover');
+});
+document.body.addEventListener('drop', e => {
+  e.preventDefault();
+  document.body.classList.remove('dragover');
+  const f = e.dataTransfer.files[0];
+  if (f && (f.type === 'application/json' || f.name.endsWith('.json'))) {
+    applyGEM(f, shiftHeld); // Shift = append
+  }
+});
+
+document.getElementById('addClause').onclick = () => addClause();
+document.getElementById('orderBtn').onclick = downloadGEM;
+
+addClause(); // start with one empty clause
+tray.addEventListener('change', updateStatus);
+tray.addEventListener('input', updateStatus);
+updateStatus();
+</script>
+</body>
+</html>
