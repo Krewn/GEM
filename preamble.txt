@@ -1,0 +1,111 @@
+Preamble and Signature Framework  
+Genuinely Equitable Memorandum (GEM) – Agile Software Development Collaboration
+
+Document Control  
+Version: 1.0  
+Document Type: Framework Agreement / Master Memorandum  
+Effective Date: __ (or date of last mutual signature below)  
+Prepared for use with the modular GEM configuration (nameframe-style form or equivalent JSON/print output).
+
+1. Purpose of this Preamble
+This Preamble and the attached (or electronically linked) Genuinely Equitable Memorandum (“GEM”), together with any Schedules, Clauses, or configuration outputs generated from the modular form, constitute the complete understanding between the Parties identified below concerning collaborative Agile software development services.
+
+The Parties intend this document to be:
+Legally clean and enforceable to the maximum extent permitted by applicable law;
+Usable in wet-ink printed form today;
+Fully compatible with future electronic signature platforms (DocuSign, Adobe Sign, HelloSign, or equivalent) without requiring re-negotiation of substantive terms;
+Structured so that successive phases, iterations, rate changes, or additional Schedules become binding only upon mutual written (or electronic) signature or acceptance by both Parties.
+
+Nothing in this Preamble creates an obligation to commence work until the first phase or Schedule is mutually signed (or electronically accepted).
+
+2. Parties
+Client  
+Legal Name: _  
+Entity Type / Jurisdiction: _  
+Principal Address: _  
+Authorized Signatory Name & Title: __  
+
+Developer (individual, team, or company)  
+Legal Name: _  
+Entity Type / Jurisdiction: _  
+Principal Address: _  
+Authorized Signatory Name & Title: __  
+
+(Collectively, the “Parties.”)
+
+3. Incorporation of the GEM and Modular Output
+The GEM text (including all selected Engagement Models, Rates/Points, Process Commitments, Payment terms, Termination rights, IP provisions, Liability limitations, and any custom Schedules or Clauses) as configured and exported from the modular form (or any successor tool) is hereby incorporated by reference.
+
+If a printed or PDF version of the configured GEM is attached to this Preamble, that attachment controls.  
+If the Parties later exchange or store a JSON (or other structured) configuration file, that file shall be treated as an authentic record of the agreed terms provided both Parties have signed or electronically accepted this Preamble (or an amendment referencing that file).
+
+4. Phased Commitment by Mutual Signature
+The Parties expressly agree that:
+This Preamble and the base GEM establish the governing framework only.
+No specific phase, iteration, rate change, additional Schedule, or material modification becomes binding until both Parties have signed (wet-ink or electronic) or otherwise formally accepted that phase/Schedule in writing.
+Each successive phase or Schedule may be documented by:
+  A short one-page Phase Acceptance form referencing this Preamble and the GEM; or
+  Electronic acceptance through an agreed platform; or
+  Email confirmation followed by countersignature of a summary Schedule.
+Work performed before mutual acceptance of a phase is at the performing Party’s sole risk unless otherwise agreed in writing.
+
+This mechanism preserves Agile flexibility while ensuring clear, mutual consent for each commitment of resources or funds.
+
+5. Counterparts, Electronic Signatures & Future Digital Implementation
+This Preamble (and any Phase Acceptance or amendment) may be executed in any number of counterparts, each of which shall be deemed an original, and all of which together shall constitute one and the same instrument.
+
+The Parties agree that:
+Electronic signatures (including DocuSign, Adobe Sign, or any ESIGN/UETA-compliant method) shall have the same legal effect as original wet-ink signatures.
+A signed copy transmitted by email, secure portal, or other electronic means shall be treated as an original.
+The Parties intend to adopt a mutually acceptable electronic signature platform in the future; once adopted, that platform’s audit trail and certificate of completion shall constitute conclusive evidence of execution.
+Until such platform is mutually designated, wet-ink or simple electronic acceptance (typed name + date + email confirmation) remains valid.
+
+No Party shall challenge the validity of a signature solely on the ground that it was applied electronically.
+
+6. Entire Agreement & Hierarchy
+This Preamble + the configured GEM + any mutually signed Phase Acceptances or Schedules constitute the entire agreement between the Parties and supersede all prior discussions.  
+In the event of conflict:
+A mutually signed Phase Acceptance or specific Schedule prevails for its subject matter;
+This Preamble prevails over the general GEM text;
+The GEM text prevails over any informal communications.
+
+Amendments require mutual written (or electronic) signature.
+
+7. Governing Law & Miscellaneous
+This document shall be governed by the laws of __ (excluding conflict-of-law rules).  
+Any dispute shall first be addressed through good-faith discussion; if unresolved within 14 days, either Party may pursue mediation or the courts of the chosen jurisdiction.  
+If any provision is held unenforceable, the remainder continues in full force.  
+Independent contractor relationship only; no partnership, joint venture, or employment is created.
+
+Signature Block (Wet-Ink / Printed Copy)
+
+CLIENT
+
+Signature: _  
+Printed Name: __  
+Title: _  
+Date: __  
+
+DEVELOPER
+
+Signature: _  
+Printed Name: __  
+Title: _  
+Date: __  
+
+Optional Phase Acceptance Addendum (for successive phases)
+
+Phase / Schedule Acceptance No. __  
+Reference: Preamble & GEM dated __  
+
+Description of Phase / Scope / Rates / Duration:  
+The Parties mutually accept the above phase under the terms of the referenced Preamble and GEM.
+
+Client Signature / Date: _  
+Developer Signature / Date: __  
+
+(Electronic counterpart of this block may be used once an e-signature platform is designated.)
+
+This Preamble is designed to be printed, signed in wet ink today, and later migrated to full electronic execution with minimal friction. It keeps each phase voluntary and mutually consented, preserves the equitable spirit of the GEM, and maintains clean legal structure under common U.S. (and most common-law) contract principles.
+
+You may attach the current configured GEM printout or JSON-derived PDF immediately after this page. If you need a shorter one-page version, a specific governing-law jurisdiction filled in, or additional protective language (e.g., data privacy, export controls), provide the details and I will refine it.
